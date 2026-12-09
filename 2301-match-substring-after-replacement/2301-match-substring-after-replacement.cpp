@@ -1,7 +1,7 @@
 class Solution {
 public:
     bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
-        unordered_map<char,set<char>>mp;
+        unordered_map<char,unordered_set<char>>mp;
         for(int i = 0; i < mappings.size(); i++){
             char u = mappings[i][0];
             char v = mappings[i][1];
