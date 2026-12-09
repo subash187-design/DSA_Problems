@@ -38,6 +38,7 @@ public:
             for (auto [curr, cnt] : mp[v]) {
                 mp[u][curr] += cnt;
             }
+            mp[v].clear();
         }
     }
 
