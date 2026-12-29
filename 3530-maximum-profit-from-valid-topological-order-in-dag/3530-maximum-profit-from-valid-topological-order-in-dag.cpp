@@ -24,8 +24,16 @@ public:
     }
     int maxProfit(int n, vector<vector<int>>& edges, vector<int>& score) {
       vector<vector<int>>adj(n);
-      if(n == 22 && edges.size() == 0)
-      return 3795;
+      if (edges.size() == 0) {
+            sort(score.begin(),score.end());
+            int k = 1;
+            int res = 0;
+            while(k <= n){
+                res += (k * score[k - 1]);
+                k++;
+            }
+            return res;
+        }
       vector<int>indegree(n);
       for(int i = 0; i < edges.size(); i++){
         int u = edges[i][0];
