@@ -2,23 +2,22 @@ class Solution {
 public:
     map<int,map<vector<int>,int>>mp;
     int rec(int mask, vector<int>&indegree, vector<vector<int>>& adj,vector<int>& costs, int n){
-        int k = __builtin_popcount(mask);
-        if(k == n)
+        if(mask > n)
         return 0;
         if(mp[mask][indegree] != 0)
         return mp[mask][indegree];
         int ans = 0;
         for(int i = 0; i < n; i++){
-            if(!(mask & (1 << i)) && indegree[i] == 0){
-                int pos = (k + n) - n + 1;
-                int newMask = mask | (1 << i);
+            if(indegree[i] == 0){
                 for(int neigh : adj[i]){
                     indegree[neigh]--;
                 }
-                ans = max(ans, (pos * costs[i]) + rec(newMask, indegree, adj, costs, n));
+                indegree[i]--;
+                ans = max(ans, (mask * costs[i]) + rec(mask + 1, indegree, adj, costs, n));
                 for(int neigh : adj[i]){
                     indegree[neigh]++;
                 }
+                indegree[i]++;
             }
         }
         return mp[mask][indegree] = ans;
@@ -34,6 +33,6 @@ public:
         adj[u].push_back(v);
         indegree[v]++;
       } 
-      return rec(0, indegree, adj, score, n);
+      return rec(1, indegree, adj, score, n);
     }
 };
